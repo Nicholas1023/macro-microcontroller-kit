@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 echo Macro Microcontroller Kit Version 0.0.1 Installer. Copyright \(C\) 2026 Nicholas Lim.
-echo This script will automate the installation for Macro Microcontroller Kit \(https://github.com/Nicholas1023/macro-microcontroller-kit\).
+echo This script will automate the installation for Macro Microcontroller Kit.
 while true; do
-    read -p "Would you like to install Macro Microcontroller Kit? (Y/n): " install
+    read -p "Would you like to install Macro Microcontroller Kit? (Y/n): " install </dev/tty
     if [[ "${install,,}" == "y" ]]; then
         cd ~
         curl -L "https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-kit/main/macro-microcontroller-kit.sh" -o ~/macro-microcontroller-kit.sh
