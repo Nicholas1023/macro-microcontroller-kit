@@ -55,7 +55,12 @@ program() {
     nano $1
     echo Note: You may be prompted to authenticate as the following actions require root.
     echo Connecting to /dev/$port...
-    sudo stty -F "/dev/$port" 115200 cs8 -cstopb -parenb raw -echo
+    {
+        sudo stty -F "/dev/$port" 115200 cs8 -cstopb -parenb raw -echo
+    } || {
+        echo Connection to /dev/$port failed.
+        exit 2
+    }
     echo Sending contents of $1...
     cat $1 > /dev/$port
     echo Sending complete.
@@ -64,15 +69,16 @@ program() {
 serial() {
     echo Note: You may be prompted to authenticate as the following actions require root.
     echo Connecting to /dev/$port...
-    sudo stty -F "/dev/$port" 115200 cs8 -cstopb -parenb raw -echo
-    echo Macro Microcontroller Kit Serial Terminal. Type ~exit to close this terminal.
+    {
+        sudo stty -F "/dev/$port" 115200 cs8 -cstopb -parenb raw -echo
+    } || {
+        echo Connection to /dev/$port failed.
+        exit 2
+    }
+    echo Macro Microcontroller Kit Serial Terminal. Press ^C to close this terminal.
     while true; do
         read -p "/dev/$port> " text
-        if [[ "$text" == "~exit" ]]; then
-            break
-        else
-            echo "$text" > /dev/$port
-        fi
+        echo "$text" > /dev/$port
     done
 }
 
