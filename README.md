@@ -18,6 +18,13 @@ curl -fsSL https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-
 
 ## Options
 - -v: Show version and copyright.
-- -f: Firmware to install. (BASIC|DOS)
+- -f: Firmware to install. (BASIC or DOS)
 - -p: Device serial port.
 - -c: Source code file path.
+
+## Requirements
+This script is intended for Macro Microcontroller 2 boards. However, other boards may also be compatible, depending on the command used:
+- help, docs: Microcontroller board not required.
+- install: Works on most RP2040-based boards.
+- serial: Works on boards with serial communication at 115200 baud.
+- program: Works on boards with Macro Microcontroller BASIC/DOS installed.
