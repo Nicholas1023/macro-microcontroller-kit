@@ -1,4 +1,7 @@
 # Macro Microcontroller Kit
+
+<img src="screenshot.png" width="50%" height="50%">
+
 A command-line interface for managing <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2</a> devices. It provides utilities such as a basic serial terminal for communication and a firmware installer which downloads and flashes Macro Microcontroller BASIC and DOS releases from my <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2 repository</a>.
 
 Usage: <code>~/macro-microcontroller-kit.sh [options] [commands] [arguments]</code>
@@ -8,11 +11,6 @@ To install my script, run the following command in your terminal to start the in
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-kit/main/install.sh | bash
 ```
-This script is intended for Macro Microcontroller 2 boards. However, other boards may also be compatible, depending on the command used:
-- <code>help</code>, <code>docs</code>: Microcontroller board not required.
-- <code>install</code>: Works on most RP2040-based boards.
-- <code>serial</code>: Works on boards with serial communication at 115200 baud.
-- <code>program</code>: Works on boards with Macro Microcontroller BASIC/DOS installed.
 
 ## Commands
 - <code>help</code>: Show available options, commands and arguments.
@@ -28,3 +26,10 @@ This script is intended for Macro Microcontroller 2 boards. However, other board
 - <code>-f</code>: Firmware to install. Expected value: <code>BASIC</code> or <code>DOS</code>
 - <code>-p</code>: Device serial port without the "<code>/dev/</code>" prefix. Expected value: <code>ttyS*</code>, <code>ttyACM*</code> or <code>ttyUSB*</code>
 - <code>-c</code>: Path to source code file.
+
+## Requirements
+This script is intended for Macro Microcontroller 2 boards and requires bash to run. However, other microcontroller boards may also be compatible, depending on the command used:
+- <code>help</code>, <code>docs</code>: Microcontroller board not required.
+- <code>install</code>: Works on most RP2040-based boards.
+- <code>serial</code>: Works on boards with serial communication at 115200 baud.
+- <code>program</code>: Works on boards with Macro Microcontroller BASIC/DOS installed.
