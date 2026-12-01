@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+set -euo pipefail
 command="${1,,}"
 shift
 
@@ -83,25 +84,54 @@ serial() {
 }
 
 validate() {
-    lineno=0
-    sourceflag=0
-    statementlist=("PRINT" "LET" "INPUT" "GPIO" "LSVAR" "END" "EXIT" "KEY" "REM")
-    while read -r line || [[ -n "$line" ]]; do
-        lineflag=1
-        ((lineno++))
-        ((sourceflag++))
-        for statement in "${statementlist[@]}"; do
-            if [[ "${line,,}" == "${statement,,}"* ]]; then
-                lineflag=0
+    if [[ -f "$1" ]]; then
+        lineno=0
+        sourceflag=0
+        statementlist=("PRINT" "LET" "INPUT" "GPIO" "LSVAR" "END" "EXIT" "KEY" "REM")
+        operationlist="="
+        variablelist=("LED1" "LED2" "LED3" "IO1" "IO2" "IO3" "BELL" "MOTOR")
+        echo Checking for invalid Macro Microcontroller BASIC statements and variables...
+        while read -r line || [[ -n "$line" ]]; do
+            statementflag=1
+            variableflag=1
+            ((lineno++))
+            ((sourceflag++))
+            ((sourceflag++))
+            whitespace="${line##*[![:space:]]}"
+            line="${line%$'\r'}"
+            line="${line%$whitespace}"
+            for statement in "${statementlist[@]}"; do
+                if [[ "${line,,}" == "${statement,,} "* || "${line,,}" == "${statement,,}" ]]; then
+                    statementflag=0
+                    sourceflag=$((sourceflag - 1))
+                    break
+                fi
+            done
+            if [[ $statementflag -eq 1 ]]; then
+                echo File "$1": Line $lineno: Invalid statement -\> "$line"
+            fi
+            if [[ "${line,,}" == "gpio "* ]]; then
+                for variable in "${variablelist[@]}"; do
+                    if [[ "${line,,}" == "gpio ${variable,,}" ]]; then
+                        variableflag=0
+                        sourceflag=$((sourceflag - 1))
+                        break
+                    fi
+                done
+            else
+                variableflag=0
                 sourceflag=$((sourceflag - 1))
             fi
-        done
-        if [[ $lineflag -eq 1 ]]; then
-            echo -e "File "$1":\nLine $lineno: Invalid Macro Microcontroller BASIC statement."
+            if [[ $variableflag -eq 1 ]]; then
+                echo File "$1": Line $lineno: Invalid variable for GPIO statement -\> "$line"
+            fi
+        done < "$1"
+        if [[ $sourceflag -eq 0 ]]; then
+            echo File "$1": No errors were found.
         fi
-    done < "$1"
-    if [[ $sourceflag -eq 0 ]]; then
-        echo -e "File "$1":\nNo statement errors were found."
+    else
+        echo File not found. Did you enter the correct file path?
+        exit 2
     fi
 }
 

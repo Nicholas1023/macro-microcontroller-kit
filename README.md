@@ -30,7 +30,7 @@ curl -fsSL https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-
 
 ## Requirements
 This script is intended for Macro Microcontroller 2 boards and requires bash to run. However, other microcontroller boards may also be compatible, depending on the command used:
-- <code>help</code>, <code>docs</code>: Microcontroller board not required.
+- <code>help</code>, <code>docs</code>, <code>validate</code>: Microcontroller board not required.
 - <code>install</code>: Works on most RP2040-based boards.
 - <code>serial</code>: Works on boards with serial communication at 115200 baud.
 - <code>program</code>: Works on boards with Macro Microcontroller BASIC/DOS installed.

@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+set -euo pipefail
 echo Macro Microcontroller Kit Version 0.0.1 Installer. Copyright \(C\) 2026 Nicholas Lim.
 echo This script will automate the installation for Macro Microcontroller Kit.
 
