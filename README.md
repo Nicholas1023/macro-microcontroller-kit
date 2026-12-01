@@ -1,30 +1,30 @@
 # Macro Microcontroller Kit
 A command-line interface for managing <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2</a> devices. It provides utilities such as a basic serial terminal for communication and a firmware installer which downloads and flashes Macro Microcontroller BASIC and DOS releases from my <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2 repository</a>.
 
-Usage: <code>./macro-microcontroller-kit.sh [subcommand] [options]</code>
+Usage: <code>~/macro-microcontroller-kit.sh [options] [commands] [arguments]</code>
 
 ## Installation
 To install my script, run the following command in your terminal to start the installer:
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-kit/main/install.sh | bash
 ```
+This script is intended for Macro Microcontroller 2 boards. However, other boards may also be compatible, depending on the command used:
+- <code>help</code>, <code>docs</code>: Microcontroller board not required.
+- <code>install</code>: Works on most RP2040-based boards.
+- <code>serial</code>: Works on boards with serial communication at 115200 baud.
+- <code>program</code>: Works on boards with Macro Microcontroller BASIC/DOS installed.
 
 ## Commands
-- help: Show a list of subcommands and options.
-- install: Download and install the firmware to a device.
-- docs: Open the Macro Microcontroller 2 Documentation in your browser.
-- program: Open a source file in a text editor and send the program to a device.
-- serial: Start a serial terminal to send data to a device.
+- <code>help</code>: Show available options, commands and arguments.
+- <code>install</code>: Download and install the firmware onto a device. Usage: <code>~/macro-microcontroller-kit.sh install -p &lt;port&gt; -f &lt;firmware&gt;</code>
+- <code>docs</code>: Open the Macro Microcontroller 2 Documentation in your browser.
+- <code>program</code>: Open a source file in a text editor and upload the program to a device. Usage: <code>~/macro-microcontroller-kit.sh program -p &lt;port&gt; -c &lt;file&gt;</code>
+- <code>serial</code>: Start a serial terminal for communicating with a device. Usage: <code>~/macro-microcontroller-kit.sh serial -p &lt;port&gt;</code>
 
 ## Options
-- -v: Show version and copyright.
-- -f: Firmware to install. (BASIC or DOS)
-- -p: Device serial port.
-- -c: Source code file path.
+- <code>-v</code>: Show version and copyright information.
 
-## Requirements
-This script is intended for Macro Microcontroller 2 boards. However, other boards may also be compatible, depending on the command used:
-- help, docs: Microcontroller board not required.
-- install: Works on most RP2040-based boards.
-- serial: Works on boards with serial communication at 115200 baud.
-- program: Works on boards with Macro Microcontroller BASIC/DOS installed.
+## Arguments
+- <code>-f</code>: Firmware to install. Expected value: <code>BASIC</code> or <code>DOS</code>
+- <code>-p</code>: Device serial port without the "<code>/dev/</code>" prefix. Expected value: <code>ttyS*</code>, <code>ttyACM*</code> or <code>ttyUSB*</code>
+- <code>-c</code>: Path to source code file.

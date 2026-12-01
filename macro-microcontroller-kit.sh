@@ -95,7 +95,7 @@ case "$command" in
                     port="$OPTARG"
                     ;;
                 *)
-                    echo Invalid option. Run "help" for a list of valid ones.
+                    echo Invalid argument. Run "help" for a list of valid ones.
                     exit 1
                     ;;
             esac
@@ -104,15 +104,38 @@ case "$command" in
             if [[ "$mode" == "basic" || "$mode" == "dos" ]]; then
                 install "$mode" "$port"
             else
-                echo Invalid option for "-f". Use either "BASIC" or "DOS".
+                echo Invalid argument for "-f". Use either "BASIC" or "DOS".
             fi
             exit 0
         elif [[ -z "$mode" || -z "$port" ]]; then
-            echo Missing option. Run "help" for a list of valid ones.
+            echo Missing argument. Run "help" for a list of valid ones.
+            exit 1
         fi
         ;;
     help | "")
-        echo -e "Usage: ./macro-microcontroller-kit.sh [subcommand] [options]\n\nSubcommands:\nhelp: Show a list of subcommands and options.\ninstall: Download and install the firmware to a device.\ndocs: Open the Macro Microcontroller 2 Documentation in your browser.\nprogram: Open a source file in a text editor and send the program to a device.\nserial: Start a serial terminal to send data to a device.\n\nOptions:\n-v: Show version and copyright.\n-f: Firmware to install. (BASIC|DOS)\n-p: Device serial port.\n-c: Source code file path."
+        cat << EOF
+Usage: ~/macro-microcontroller-kit.sh [options] [commands] [arguments]
+
+Commands:
+help        Show available options, commands and arguments.
+install     Download and install the firmware onto a device.
+            Usage: ~/macro-microcontroller-kit.sh install -p <port> -f <firmware>
+docs        Open the Macro Microcontroller 2 Documentation in your browser.
+program     Open a source file in a text editor and upload the program to a device.
+            Usage: ~/macro-microcontroller-kit.sh program -p <port> -c <file>
+serial      Start a serial terminal for communicating with a device.
+            Usage: ~/macro-microcontroller-kit.sh serial -p <port>
+
+Options:
+-v          Show version and copyright information.
+
+Arguments:
+-f          Firmware to install.
+            Expected value: BASIC or DOS
+-p          Device serial port without the "/dev/" prefix.
+            Expected value: ttyS*, ttyACM* or ttyUSB*
+-c          Path to source code file.
+EOF
         exit 0
         ;;
     program)
@@ -125,7 +148,7 @@ case "$command" in
                     port="$OPTARG"
                     ;;
                 *)
-                    echo Invalid option. Run "help" for a list of valid ones.
+                    echo Invalid argument. Run "help" for a list of valid ones.
                     exit 1
                     ;;
             esac
@@ -134,7 +157,8 @@ case "$command" in
             program "$filename" "$port"
             exit 0
         else
-            echo Missing option. Run "help" for a list of valid ones.
+            echo Missing argument. Run "help" for a list of valid ones.
+            exit 1
         fi
         ;;
     serial)
@@ -144,7 +168,7 @@ case "$command" in
                     port="$OPTARG"
                     ;;
                 *)
-                    echo Invalid option. Run "help" for a list of valid ones.
+                    echo Invalid argument. Run "help" for a list of valid ones.
                     exit 1
                     ;;
             esac
@@ -153,7 +177,8 @@ case "$command" in
             serial "$port"
             exit 0
         else
-            echo Missing option. Run "help" for a list of valid ones.
+            echo Missing argument. Run "help" for a list of valid ones.
+            exit 1
         fi
         ;;
     docs)
@@ -164,7 +189,7 @@ case "$command" in
         exit 0
         ;;
     *)
-        echo Invalid subcommand. Run "help" for a list of valid ones.
+        echo Invalid command. Run "help" for a list of valid ones.
         exit 1
         ;;
 esac
