@@ -82,6 +82,29 @@ serial() {
     done
 }
 
+validate() {
+    lineno=0
+    sourceflag=0
+    statementlist=("PRINT" "LET" "INPUT" "GPIO" "LSVAR" "END" "EXIT" "KEY" "REM")
+    while read -r line || [[ -n "$line" ]]; do
+        lineflag=1
+        ((lineno++))
+        ((sourceflag++))
+        for statement in "${statementlist[@]}"; do
+            if [[ "${line,,}" == "${statement,,}"* ]]; then
+                lineflag=0
+                sourceflag=$((sourceflag - 1))
+            fi
+        done
+        if [[ $lineflag -eq 1 ]]; then
+            echo -e "File "$1":\nLine $lineno: Invalid Macro Microcontroller BASIC statement."
+        fi
+    done < "$1"
+    if [[ $sourceflag -eq 0 ]]; then
+        echo -e "File "$1":\nNo statement errors were found."
+    fi
+}
+
 echo Macro Microcontroller Kit Version 0.0.1. Copyright \(C\) 2026 Nicholas Lim.
 
 case "$command" in
@@ -114,6 +137,8 @@ case "$command" in
         ;;
     help | "")
         cat << EOF
+A CLI script for programming and managing Macro Microcontroller 2 boards.
+
 Usage: ~/macro-microcontroller-kit.sh [options] [commands] [arguments]
 
 Commands:
@@ -125,6 +150,8 @@ program     Open a source file in a text editor and upload the program to a devi
             Usage: ~/macro-microcontroller-kit.sh program -p <port> -c <file>
 serial      Start a serial terminal for communicating with a device.
             Usage: ~/macro-microcontroller-kit.sh serial -p <port>
+validate:   Validate a Macro Microcontroller BASIC program.
+            Usage: ~/macro-microcontroller-kit.sh validate -c <file>
 
 Options:
 -v          Show version and copyright information.
@@ -175,6 +202,26 @@ EOF
         done
         if [[ -n "$port" ]]; then
             serial "$port"
+            exit 0
+        else
+            echo Missing argument. Run "help" for a list of valid ones.
+            exit 1
+        fi
+        ;;
+    validate)
+        while getopts "c:" file; do
+            case "$file" in
+                c)
+                    filename="$OPTARG"
+                    ;;
+                *)
+                    echo Invalid argument. Run "help" for a list of valid ones.
+                    exit 1
+                    ;;
+            esac
+        done
+        if [[ -n "$filename" ]]; then
+            validate "$filename"
             exit 0
         else
             echo Missing argument. Run "help" for a list of valid ones.

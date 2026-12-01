@@ -2,7 +2,7 @@
 
 <img src="screenshot.png" width="50%" height="50%">
 
-A command-line interface for managing <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2</a> devices. It provides utilities such as a basic serial terminal for communication and a firmware installer which downloads and flashes Macro Microcontroller BASIC and DOS releases from my <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2 repository</a>.
+A command-line interface script for managing <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2</a> devices. It provides utilities such as a basic serial terminal for communication, a firmware installer which downloads and flashes Macro Microcontroller BASIC and DOS releases from my <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2 repository</a> and a program validator for my custom version of BASIC.
 
 Usage: <code>~/macro-microcontroller-kit.sh [options] [commands] [arguments]</code>
 
@@ -18,6 +18,7 @@ curl -fsSL https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-
 - <code>docs</code>: Open the Macro Microcontroller 2 Documentation in your browser.
 - <code>program</code>: Open a source file in a text editor and upload the program to a device. Usage: <code>~/macro-microcontroller-kit.sh program -p &lt;port&gt; -c &lt;file&gt;</code>
 - <code>serial</code>: Start a serial terminal for communicating with a device. Usage: <code>~/macro-microcontroller-kit.sh serial -p &lt;port&gt;</code>
+- <code>validate</code>: Validate a Macro Microcontroller BASIC program. Usage: <code>~/macro-microcontroller-kit.sh validate -c &lt;file&gt;</code>
 
 ## Options
 - <code>-v</code>: Show version and copyright information.
