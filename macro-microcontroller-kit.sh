@@ -87,42 +87,39 @@ validate() {
     if [[ -f "$1" ]]; then
         lineno=0
         sourceflag=0
-        statementlist=("PRINT" "LET" "INPUT" "GPIO" "LSVAR" "END" "EXIT" "KEY" "REM")
+        statementlist=("PRINT" "LET" "INPUT" "GPIO" "LSVAR" "END" "EXIT" "KEY" "REM" "")
         operationlist="="
         variablelist=("LED1" "LED2" "LED3" "IO1" "IO2" "IO3" "BELL" "MOTOR")
         echo Checking for invalid Macro Microcontroller BASIC statements and variables...
         while read -r line || [[ -n "$line" ]]; do
             statementflag=1
             variableflag=1
-            ((lineno++))
-            ((sourceflag++))
-            ((sourceflag++))
-            whitespace="${line##*[![:space:]]}"
+            ((lineno+=1))
             line="${line%$'\r'}"
+            whitespace="${line##*[![:space:]]}"
             line="${line%$whitespace}"
             for statement in "${statementlist[@]}"; do
                 if [[ "${line,,}" == "${statement,,} "* || "${line,,}" == "${statement,,}" ]]; then
                     statementflag=0
-                    sourceflag=$((sourceflag - 1))
                     break
                 fi
             done
             if [[ $statementflag -eq 1 ]]; then
+                sourceflag=1
                 echo File "$1": Line $lineno: Invalid statement -\> "$line"
             fi
             if [[ "${line,,}" == "gpio "* ]]; then
                 for variable in "${variablelist[@]}"; do
                     if [[ "${line,,}" == "gpio ${variable,,}" ]]; then
                         variableflag=0
-                        sourceflag=$((sourceflag - 1))
                         break
                     fi
                 done
             else
                 variableflag=0
-                sourceflag=$((sourceflag - 1))
             fi
             if [[ $variableflag -eq 1 ]]; then
+                sourceflag=1
                 echo File "$1": Line $lineno: Invalid variable for GPIO statement -\> "$line"
             fi
         done < "$1"
