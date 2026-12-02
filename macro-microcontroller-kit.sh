@@ -176,33 +176,31 @@ case "$command" in
         cat << EOF
 A CLI script for programming and managing Macro Microcontroller 2 boards.
 
-Usage: ~/macro-microcontroller-kit.sh [options] [commands] [arguments]
+Usage: ~/macro-microcontroller-kit.sh [commands] [arguments]
 
 Commands:
-help        Show available options, commands and arguments.
-install     Download and install the firmware onto a device.
-            Usage: ~/macro-microcontroller-kit.sh install -p <port> -f <firmware>
-docs        Open the Macro Microcontroller 2 Documentation in your browser.
 create      Create a new or overwrite existing Macro Microcontroller BASIC file.
             Usage: ~/macro-microcontroller-kit.sh create -c <file> -m [mode]
+docs        Open the Macro Microcontroller 2 Documentation in your browser.
+help        Show available commands and arguments.
+install     Download and install the firmware onto a device.
+            Usage: ~/macro-microcontroller-kit.sh install -p <port> -f <firmware>
 program     Upload a Macro Microcontroller BASIC program to a device.
             Usage: ~/macro-microcontroller-kit.sh program -p <port> -c <file>
 serial      Start a serial terminal for communicating with a device.
             Usage: ~/macro-microcontroller-kit.sh serial -p <port>
 validate    Validate a Macro Microcontroller BASIC program.
             Usage: ~/macro-microcontroller-kit.sh validate -c <file>
-
-Options:
--v          Show version and copyright information.
+version     Show version and copyright information.
 
 Arguments:
+-c          Path to source code file.
 -f          Firmware to install.
             Expected value: BASIC or DOS
--p          Device serial port without the "/dev/" prefix.
-            Expected value: ttyS*, ttyACM* or ttyUSB*
 -m          File creation mode. Defaults to empty.
             Expected value: empty or example
--c          Path to source code file.
+-p          Device serial port without the "/dev/" prefix.
+            Expected value: ttyS*, ttyACM* or ttyUSB*
 EOF
         exit 0
         ;;
@@ -301,7 +299,7 @@ EOF
         echo Launching Macro Microcontroller 2 Documentation in your browser...
         python -m webbrowser https://nicholas1023.github.io/macro-microcontroller-2
         ;;
-    -v)
+    version)
         exit 0
         ;;
     *)
