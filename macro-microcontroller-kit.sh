@@ -52,8 +52,6 @@ install() {
 }
 
 program() {
-    echo Launching text editor...
-    nano $1
     echo Note: You may be prompted to authenticate as the following actions require root.
     echo Connecting to /dev/$port...
     {
@@ -132,7 +130,19 @@ validate() {
     fi
 }
 
-echo Macro Microcontroller Kit Version 0.0.1. Copyright \(C\) 2026 Nicholas Lim.
+create() {
+    if [[ "${2,,}" == "example" ]]; then
+        echo Downloading example program...
+        curl -o "$1" -fL "https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-2/refs/heads/main/Firmware%20Files/example.bas"
+        echo Example file created. File path: "$1"
+    else
+        touch $1
+        > $1
+        echo Empty file created. File path: "$1"
+    fi
+}
+
+echo Macro Microcontroller Kit Version 0.0.2. Copyright \(C\) 2026 Nicholas Lim.
 
 case "$command" in
     install)
@@ -173,11 +183,13 @@ help        Show available options, commands and arguments.
 install     Download and install the firmware onto a device.
             Usage: ~/macro-microcontroller-kit.sh install -p <port> -f <firmware>
 docs        Open the Macro Microcontroller 2 Documentation in your browser.
-program     Open a source file in a text editor and upload the program to a device.
+create      Create a new or overwrite existing Macro Microcontroller BASIC file.
+            Usage: ~/macro-microcontroller-kit.sh create -c <file> -m [mode]
+program     Upload a Macro Microcontroller BASIC program to a device.
             Usage: ~/macro-microcontroller-kit.sh program -p <port> -c <file>
 serial      Start a serial terminal for communicating with a device.
             Usage: ~/macro-microcontroller-kit.sh serial -p <port>
-validate:   Validate a Macro Microcontroller BASIC program.
+validate    Validate a Macro Microcontroller BASIC program.
             Usage: ~/macro-microcontroller-kit.sh validate -c <file>
 
 Options:
@@ -188,6 +200,8 @@ Arguments:
             Expected value: BASIC or DOS
 -p          Device serial port without the "/dev/" prefix.
             Expected value: ttyS*, ttyACM* or ttyUSB*
+-m          File creation mode. Defaults to empty.
+            Expected value: empty or example
 -c          Path to source code file.
 EOF
         exit 0
@@ -210,6 +224,34 @@ EOF
         if [[ -n "$filename" && -n "$port" ]]; then
             program "$filename" "$port"
             exit 0
+        else
+            echo Missing argument. Run "help" for a list of valid ones.
+            exit 1
+        fi
+        ;;
+    create)
+        while getopts "c:m:" file; do
+            case "$file" in
+                c)
+                    filename="$OPTARG"
+                    ;;
+                m)
+                    mode="$OPTARG"
+                    ;;
+                *)
+                    echo Invalid argument. Run "help" for a list of valid ones.
+                    exit 1
+                    ;;
+            esac
+        done
+        if [[ -n "$filename" ]]; then
+            mode=${mode:-"empty"}
+            if [[ "$mode" == "example" || "$mode" == "empty" ]]; then
+                create "$filename" "$mode"
+                exit 0
+            else
+                echo Invalid argument for "-m". Use either "empty" or "example".
+            fi
         else
             echo Missing argument. Run "help" for a list of valid ones.
             exit 1
