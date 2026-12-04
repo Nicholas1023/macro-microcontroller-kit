@@ -15,7 +15,7 @@ curl -fsSL https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-
 ```
 
 ## Commands
-- <code>create</code>: Create a new or overwrite existing Macro Microcontroller BASIC file.<br>Usage: <code>~/macro-microcontroller-kit.sh create -c &lt;file&gt; -m [mode]</code>
+- <code>create</code>: Create a new or overwrite an existing Macro Microcontroller BASIC file.<br>Usage: <code>~/macro-microcontroller-kit.sh create -c &lt;file&gt; -m [mode]</code>
 - <code>docs</code>: Open the Macro Microcontroller 2 Documentation in your browser.
 - <code>help</code>: Show available commands and arguments.
 - <code>install</code>: Download and install the firmware onto a device.<br>Usage: <code>~/macro-microcontroller-kit.sh install -p &lt;port&gt; -f &lt;firmware&gt;</code>

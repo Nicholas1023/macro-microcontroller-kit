@@ -14,7 +14,14 @@
 # limitations under the License.
 
 set -euo pipefail
-echo Macro Microcontroller Kit Version 0.0.2 Installer. Copyright \(C\) 2026 Nicholas Lim.
+
+bold=$(printf "\033[1m")
+blue=$(printf "\033[34m")
+green=$(printf "\033[32m")
+red=$(printf "\033[31m")
+reset=$(printf "\033[0m")
+
+echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.3 Installer. Copyright \(C\) 2026 Nicholas Lim.${reset}
 echo This script will automate the installation for Macro Microcontroller Kit.
 
 while true; do
@@ -46,10 +53,10 @@ EOF
                     curl -L "https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-kit/main/macro-microcontroller-kit.sh" -o ~/macro-microcontroller-kit.sh
                     chmod +x ~/macro-microcontroller-kit.sh
                 } || {
-                    echo Installation unsuccessful. Please try again, or create an issue at https://github.com/Nicholas1023/macro-microcontroller-kit/issues.
+                    echo ${red}Installation unsuccessful. Please try again, or create an issue at https://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}
                     exit 1
                 }
-                echo Macro Microcontroller Kit installed successfully. You may uninstall by removing the macro-microcontroller-kit.sh file.
+                echo ${green}Macro Microcontroller Kit installed successfully. You may uninstall by removing the macro-microcontroller-kit.sh file.${reset}
                 echo "You may run Macro Microcontroller Kit with ~/macro-microcontroller-kit.sh. Thank you for installing!"
                 exit 0
             elif [[ "${license,,}" == "n" ]]; then

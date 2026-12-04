@@ -17,8 +17,15 @@ set -o pipefail
 command="${1,,}"
 shift
 
+bold=$(printf "\033[1m")
+cyan=$(printf "\033[36m")
+green=$(printf "\033[32m")
+blue=$(printf "\033[34m")
+red=$(printf "\033[31m")
+reset=$(printf "\033[0m")
+
 install() {
-    echo Note: You may be prompted to authenticate as the following actions require root.
+    echo ${bold}Note:${reset} You may be prompted to authenticate as the following actions require root.
     echo Reseting /dev/$port to BOOTSEL mode...
     mountdir="/mnt/macro-microcontroller"
     sudo stty -F "/dev/$port" 1200
@@ -46,18 +53,18 @@ install() {
         sudo rm -r $mountdir
         echo $type installation complete.
     else
-        echo Device not detected. Did you enter the correct port name?
+        echo ${red}Device not detected. Did you enter the correct port name?${reset}
         exit 2
     fi
 }
 
 program() {
-    echo Note: You may be prompted to authenticate as the following actions require root.
+    echo ${bold}Note:${reset} You may be prompted to authenticate as the following actions require root.
     echo Connecting to /dev/$port...
     {
         sudo stty -F "/dev/$port" 115200 cs8 -cstopb -parenb raw -echo
     } || {
-        echo Connection to /dev/$port failed.
+        echo ${red}Connection to /dev/$port failed.${reset}
         exit 2
     }
     echo Sending contents of $1...
@@ -66,18 +73,22 @@ program() {
 }
 
 serial() {
-    echo Note: You may be prompted to authenticate as the following actions require root.
+    echo ${bold}Note:${reset} You may be prompted to authenticate as the following actions require root.
     echo Connecting to /dev/$port...
     {
         sudo stty -F "/dev/$port" 115200 cs8 -cstopb -parenb raw -echo
     } || {
-        echo Connection to /dev/$port failed.
+        echo ${red}Connection to /dev/$port failed.${reset}
         exit 2
     }
+    cat "/dev/$port" & id=$!
     echo Macro Microcontroller Kit Serial Terminal. Press ^C to close this terminal.
     while true; do
-        read -p "/dev/$port> " text
+        read -p "${bold}${cyan}/dev/$port> ${reset}" text
         echo "$text" > /dev/$port
+        sleep 0.2
+        kill "$id" 2>/dev/null
+        wait "$id" 2>/dev/null
     done
 }
 
@@ -104,7 +115,7 @@ validate() {
             done
             if [[ $statementflag -eq 1 ]]; then
                 sourceflag=1
-                echo File "$1": Line $lineno: Invalid statement -\> "$line"
+                echo ${red}File "$1": Line $lineno: Invalid statement -\> "$line"${reset}
             fi
             if [[ "${line,,}" == "gpio "* ]]; then
                 for variable in "${variablelist[@]}"; do
@@ -118,14 +129,14 @@ validate() {
             fi
             if [[ $variableflag -eq 1 ]]; then
                 sourceflag=1
-                echo File "$1": Line $lineno: Invalid variable for GPIO statement -\> "$line"
+                echo ${red}File "$1": Line $lineno: Invalid variable for GPIO statement -\> "$line"${reset}
             fi
         done < "$1"
         if [[ $sourceflag -eq 0 ]]; then
-            echo File "$1": No errors were found.
+            echo ${green}File "$1": No errors were found.${reset}
         fi
     else
-        echo File not found. Did you enter the correct file path?
+        echo ${red}File not found. Did you enter the correct file path?${reset}
         exit 2
     fi
 }
@@ -142,7 +153,7 @@ create() {
     fi
 }
 
-echo Macro Microcontroller Kit Version 0.0.2. Copyright \(C\) 2026 Nicholas Lim.
+echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.3. Copyright \(C\) 2026 Nicholas Lim.${reset}
 
 case "$command" in
     install)
@@ -155,7 +166,7 @@ case "$command" in
                     port="$OPTARG"
                     ;;
                 *)
-                    echo Invalid argument. Run "help" for a list of valid ones.
+                    echo ${red}Invalid argument. Run "help" for a list of valid ones.${reset}
                     exit 1
                     ;;
             esac
@@ -168,7 +179,7 @@ case "$command" in
             fi
             exit 0
         elif [[ -z "$mode" || -z "$port" ]]; then
-            echo Missing argument. Run "help" for a list of valid ones.
+            echo ${red}Missing argument. Run "help" for a list of valid ones.${reset}
             exit 1
         fi
         ;;
@@ -176,30 +187,30 @@ case "$command" in
         cat << EOF
 A CLI script for programming and managing Macro Microcontroller 2 boards.
 
-Usage: ~/macro-microcontroller-kit.sh [commands] [arguments]
+${bold}${green}Usage:${reset} ~/macro-microcontroller-kit.sh [commands] [arguments]
 
-Commands:
-create      Create a new or overwrite existing Macro Microcontroller BASIC file.
+${bold}${green}Commands:${reset}
+${cyan}create${reset}      Create a new or overwrite an existing Macro Microcontroller BASIC file.
             Usage: ~/macro-microcontroller-kit.sh create -c <file> -m [mode]
-docs        Open the Macro Microcontroller 2 Documentation in your browser.
-help        Show available commands and arguments.
-install     Download and install the firmware onto a device.
+${cyan}docs${reset}        Open the Macro Microcontroller 2 Documentation in your browser.
+${cyan}help${reset}        Show available commands and arguments.
+${cyan}install${reset}     Download and install the firmware onto a device.
             Usage: ~/macro-microcontroller-kit.sh install -p <port> -f <firmware>
-program     Upload a Macro Microcontroller BASIC program to a device.
+${cyan}program${reset}     Upload a Macro Microcontroller BASIC program to a device.
             Usage: ~/macro-microcontroller-kit.sh program -p <port> -c <file>
-serial      Start a serial terminal for communicating with a device.
+${cyan}serial${reset}      Start a serial terminal for communicating with a device.
             Usage: ~/macro-microcontroller-kit.sh serial -p <port>
-validate    Validate a Macro Microcontroller BASIC program.
+${cyan}validate${reset}    Validate a Macro Microcontroller BASIC program.
             Usage: ~/macro-microcontroller-kit.sh validate -c <file>
-version     Show version and copyright information.
+${cyan}version${reset}     Show version and copyright information.
 
-Arguments:
--c          Path to source code file.
--f          Firmware to install.
+${bold}${green}Arguments:${reset}
+${cyan}-c${reset}          Path to source code file.
+${cyan}-f${reset}          Firmware to install.
             Expected value: BASIC or DOS
--m          File creation mode. Defaults to empty.
+${cyan}-m${reset}          File creation mode. Defaults to empty.
             Expected value: empty or example
--p          Device serial port without the "/dev/" prefix.
+${cyan}-p${reset}          Device serial port without the "/dev/" prefix.
             Expected value: ttyS*, ttyACM* or ttyUSB*
 EOF
         exit 0
@@ -214,7 +225,7 @@ EOF
                     port="$OPTARG"
                     ;;
                 *)
-                    echo Invalid argument. Run "help" for a list of valid ones.
+                    echo ${red}Invalid argument. Run "help" for a list of valid ones.${reset}
                     exit 1
                     ;;
             esac
@@ -223,7 +234,7 @@ EOF
             program "$filename" "$port"
             exit 0
         else
-            echo Missing argument. Run "help" for a list of valid ones.
+            echo ${red}Missing argument. Run "help" for a list of valid ones.${reset}
             exit 1
         fi
         ;;
@@ -237,7 +248,7 @@ EOF
                     mode="$OPTARG"
                     ;;
                 *)
-                    echo Invalid argument. Run "help" for a list of valid ones.
+                    echo ${red}Invalid argument. Run "help" for a list of valid ones.${reset}
                     exit 1
                     ;;
             esac
@@ -251,7 +262,7 @@ EOF
                 echo Invalid argument for "-m". Use either "empty" or "example".
             fi
         else
-            echo Missing argument. Run "help" for a list of valid ones.
+            echo ${red}Missing argument. Run "help" for a list of valid ones.${reset}
             exit 1
         fi
         ;;
@@ -262,7 +273,7 @@ EOF
                     port="$OPTARG"
                     ;;
                 *)
-                    echo Invalid argument. Run "help" for a list of valid ones.
+                    echo ${red}Invalid argument. Run "help" for a list of valid ones.${reset}
                     exit 1
                     ;;
             esac
@@ -271,7 +282,7 @@ EOF
             serial "$port"
             exit 0
         else
-            echo Missing argument. Run "help" for a list of valid ones.
+            echo ${red}Missing argument. Run "help" for a list of valid ones.${reset}
             exit 1
         fi
         ;;
@@ -282,7 +293,7 @@ EOF
                     filename="$OPTARG"
                     ;;
                 *)
-                    echo Invalid argument. Run "help" for a list of valid ones.
+                    echo ${red}Invalid argument. Run "help" for a list of valid ones.${reset}
                     exit 1
                     ;;
             esac
@@ -291,7 +302,7 @@ EOF
             validate "$filename"
             exit 0
         else
-            echo Missing argument. Run "help" for a list of valid ones.
+            echo ${red}Missing argument. Run "help" for a list of valid ones.${reset}
             exit 1
         fi
         ;;
@@ -303,7 +314,7 @@ EOF
         exit 0
         ;;
     *)
-        echo Invalid command. Run "help" for a list of valid ones.
+        echo ${red}Invalid command. Run "help" for a list of valid ones.${reset}
         exit 1
         ;;
 esac
