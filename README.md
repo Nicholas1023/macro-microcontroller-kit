@@ -4,7 +4,7 @@
 
 A command-line interface script for programming and managing <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2</a> boards. It provides utilities such as a basic serial terminal for communication, a firmware installer which downloads and flashes Macro Microcontroller BASIC and DOS releases from my <a href="https://github.com/Nicholas1023/macro-microcontroller-2">Macro Microcontroller 2 repository</a> and a program validator for my custom version of BASIC. I made this to simplify my programming workflow for my microcontroller board, as it runs on a custom BASIC intepreter I made.
 
-Demo video for features requiring Macro Microcontroller boards: <a href="https://nicholas1023.github.io/assets/macro-microcontroller-kit-demo.mp4">https://nicholas1023.github.io/assets/macro-microcontroller-kit-demo.mp4</a>
+Demo video for installer and a few commands: <a href="https://nicholas1023.github.io/assets/macro-microcontroller-kit-demo.mp4">https://nicholas1023.github.io/assets/macro-microcontroller-kit-demo.mp4</a>
 
 Usage: <code>~/macro-microcontroller-kit.sh [commands] [arguments]</code>
 
