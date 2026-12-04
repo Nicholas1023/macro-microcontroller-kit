@@ -81,12 +81,12 @@ serial() {
         echo ${red}Connection to /dev/$port failed.${reset}
         exit 2
     }
-    cat "/dev/$port" & id=$!
     echo Macro Microcontroller Kit Serial Terminal. Press ^C to close this terminal.
     while true; do
+        cat "/dev/$port" & id=$!
         read -p "${bold}${cyan}/dev/$port> ${reset}" text
         echo "$text" > /dev/$port
-        sleep 0.2
+        sleep 0.5
         kill "$id" 2>/dev/null
         wait "$id" 2>/dev/null
     done
