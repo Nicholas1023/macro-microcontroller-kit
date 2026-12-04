@@ -68,7 +68,7 @@ program() {
         exit 2
     }
     echo Sending contents of $1...
-    cat $1 > /dev/$port
+    cat $1 > "/dev/$port"
     echo Sending complete.
 }
 
@@ -81,7 +81,7 @@ serial() {
         echo ${red}Connection to /dev/$port failed.${reset}
         exit 2
     }
-    echo Macro Microcontroller Kit Serial Terminal. Press ^C to close this terminal.
+    echo Maro Microcontroller Kit Serial Terminal. Press ^C to close this terminal.
     while true; do
         cat "/dev/$port" & id=$!
         read -p "${bold}${cyan}/dev/$port> ${reset}" text
