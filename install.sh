@@ -24,9 +24,10 @@ reset=$(printf "\033[0m")
 
 echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.3 Installer. Copyright \(C\) 2026 Nicholas Lim.${reset}
 echo This script will automate the installation for Macro Microcontroller Kit.
+echo Note: You may be prompted to authenticate as the following actions require root.
 
 while true; do
-    read -p "Would you like to install Macro Microcontroller Kit? (Y/n): " install
+    read -p "Would you like to install Macro Microcontroller Kit? (Y/n): " install </dev/tty
     if [[ "${install,,}" == "y" ]]; then
         echo Please read the following important information:
         cat << EOF 
@@ -47,7 +48,7 @@ limitations under the License.
 
 EOF
         while true; do
-            read -p "Do you accept the above notice? (Y/n): " license
+            read -p "Do you accept the above notice? (Y/n): " license </dev/tty
             if [[ "${license,,}" == "y" ]]; then
                 if [[ -e ~/macro-microcontroller-kit.sh || -e /usr/bin/macro-microcontroller-kit.sh ]]; then
                     if [[ -e ~/macro-microcontroller-kit.sh ]]; then
@@ -57,8 +58,7 @@ EOF
                     fi
                     echo ${yellow}A previous installation of Macro Microcontroller Kit was detected in ${installed%"macro-microcontroller-kit.sh"}.${reset}
                     while true; do
-                        read -p "Would you like to remove it before continuing? (Y/n): " uninstall
-                        echo Note: You may be prompted to authenticate as the following actions require root.
+                        read -p "Would you like to remove it before continuing? (Y/n): " uninstall </dev/tty
                         if [[ "${uninstall,,}" == "y" ]]; then
                             {
                                 sudo rm $installed
@@ -74,7 +74,6 @@ EOF
                     done
                 fi
                 echo Installing Macro Microcontroller Kit...
-                echo Note: You may be prompted to authenticate as the following actions require root.
                 {
                     sudo mkdir -p /usr/local/share/man/man1
                     echo Downloading macro-microcontroller-kit.sh...
