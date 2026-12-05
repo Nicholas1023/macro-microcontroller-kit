@@ -6,7 +6,7 @@ A command-line interface script for programming and managing <a href="https://gi
 
 Demo video for installer and a few commands: <a href="https://nicholas1023.github.io/assets/macro-microcontroller-kit-demo.mp4">https://nicholas1023.github.io/assets/macro-microcontroller-kit-demo.mp4</a>
 
-Usage: <code>~/macro-microcontroller-kit.sh [commands] [arguments]</code>
+Usage: <code>macro-microcontroller-kit.sh [commands] [arguments]</code>
 
 ## Installation
 To install my script, run the following command in your terminal to start the installer:
@@ -15,20 +15,20 @@ curl -fsSL https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-
 ```
 
 ## Commands
-- <code>create</code>: Create a new or overwrite an existing Macro Microcontroller BASIC file.<br>Usage: <code>~/macro-microcontroller-kit.sh create -c &lt;file&gt; -m [mode]</code>
+- <code>create</code>: Create a new or overwrite an existing Macro Microcontroller BASIC file.<br>Usage: <code>macro-microcontroller-kit.sh create -c &lt;file&gt; -m [mode]</code>
 - <code>docs</code>: Open the Macro Microcontroller 2 Documentation in your browser.
 - <code>help</code>: Show available commands and arguments.
-- <code>install</code>: Download and install the firmware onto a device.<br>Usage: <code>~/macro-microcontroller-kit.sh install -p &lt;port&gt; -f &lt;firmware&gt;</code>
-- <code>program</code>: Upload a Macro Microcontroller BASIC program to a device.<br>Usage: <code>~/macro-microcontroller-kit.sh program -p &lt;port&gt; -c &lt;file&gt;</code>
-- <code>serial</code>: Start a serial terminal for communicating with a device.<br>Usage: <code>~/macro-microcontroller-kit.sh serial -p &lt;port&gt;</code>
-- <code>validate</code>: Validate a Macro Microcontroller BASIC program.<br>Usage: <code>~/macro-microcontroller-kit.sh validate -c &lt;file&gt;</code>
+- <code>install</code>: Download and install the firmware onto a device.<br>Usage: <code>macro-microcontroller-kit.sh install -p &lt;port&gt; -f &lt;firmware&gt;</code>
+- <code>program</code>: Upload a Macro Microcontroller BASIC program to a device.<br>Usage: <code>macro-microcontroller-kit.sh program -p &lt;port&gt; -c &lt;file&gt;</code>
+- <code>serial</code>: Start a serial terminal for communicating with a device.<br>Usage: <code>macro-microcontroller-kit.sh serial -p &lt;port&gt;</code>
+- <code>validate</code>: Validate a Macro Microcontroller BASIC program.<br>Usage: <code>macro-microcontroller-kit.sh validate -c &lt;file&gt;</code>
 - <code>version</code>: Show version and copyright information.
 
 ## Arguments
 - <code>-c</code>: Path to source code file.
 - <code>-f</code>: Firmware to install.<br>Expected value: <code>BASIC</code> or <code>DOS</code>
 - <code>-m</code>: File creation mode. Defaults to <code>empty</code>.<br>Expected value: <code>empty</code> or <code>example</code>
-- <code>-p</code>: Device serial port without the "<code>/dev/</code>" prefix.<br>Expected value: <code>ttyS*</code>, <code>ttyACM*</code> or <code>ttyUSB*</code>
+- <code>-p</code>: Device serial port without the <code>/dev/</code> prefix.<br>Expected value: <code>ttyS*</code>, <code>ttyACM*</code> or <code>ttyUSB*</code>
 
 ## Requirements
 This script is intended for Macro Microcontroller 2 boards and requires bash to run. However, other microcontroller boards may also be compatible, depending on the command used:

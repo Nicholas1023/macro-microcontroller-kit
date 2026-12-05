@@ -187,21 +187,21 @@ case "$command" in
         cat << EOF
 A CLI script for programming and managing Macro Microcontroller 2 boards.
 
-${bold}${green}Usage:${reset} ~/macro-microcontroller-kit.sh [commands] [arguments]
+${bold}${green}Usage:${reset} macro-microcontroller-kit.sh [commands] [arguments]
 
 ${bold}${green}Commands:${reset}
 ${cyan}create${reset}      Create a new or overwrite an existing Macro Microcontroller BASIC file.
-            Usage: ~/macro-microcontroller-kit.sh create -c <file> -m [mode]
+            Usage: macro-microcontroller-kit.sh create -c <file> -m [mode]
 ${cyan}docs${reset}        Open the Macro Microcontroller 2 Documentation in your browser.
 ${cyan}help${reset}        Show available commands and arguments.
 ${cyan}install${reset}     Download and install the firmware onto a device.
-            Usage: ~/macro-microcontroller-kit.sh install -p <port> -f <firmware>
+            Usage: macro-microcontroller-kit.sh install -p <port> -f <firmware>
 ${cyan}program${reset}     Upload a Macro Microcontroller BASIC program to a device.
-            Usage: ~/macro-microcontroller-kit.sh program -p <port> -c <file>
+            Usage: macro-microcontroller-kit.sh program -p <port> -c <file>
 ${cyan}serial${reset}      Start a serial terminal for communicating with a device.
-            Usage: ~/macro-microcontroller-kit.sh serial -p <port>
+            Usage: macro-microcontroller-kit.sh serial -p <port>
 ${cyan}validate${reset}    Validate a Macro Microcontroller BASIC program.
-            Usage: ~/macro-microcontroller-kit.sh validate -c <file>
+            Usage: macro-microcontroller-kit.sh validate -c <file>
 ${cyan}version${reset}     Show version and copyright information.
 
 ${bold}${green}Arguments:${reset}
@@ -210,7 +210,7 @@ ${cyan}-f${reset}          Firmware to install.
             Expected value: BASIC or DOS
 ${cyan}-m${reset}          File creation mode. Defaults to empty.
             Expected value: empty or example
-${cyan}-p${reset}          Device serial port without the "/dev/" prefix.
+${cyan}-p${reset}          Device serial port without the /dev/ prefix.
             Expected value: ttyS*, ttyACM* or ttyUSB*
 EOF
         exit 0
