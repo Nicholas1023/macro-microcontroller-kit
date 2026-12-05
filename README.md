@@ -9,9 +9,9 @@ Demo video for installer and a few commands: <a href="https://nicholas1023.githu
 Usage: <code>macro-microcontroller-kit.sh [commands] [arguments]</code>
 
 ## Installation
-To install my script, run the following command in your terminal to start the installer:
+To install the stable release, run the following command in your terminal to start the installer:
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-kit/main/install.sh | bash
+curl -fsSL https://github.com/Nicholas1023/macro-microcontroller-kit/releases/download/v0.0.3/macro-microcontroller-kit-v0.0.3-installer.sh | bash
 ```
 
 ## Commands
