@@ -153,7 +153,7 @@ create() {
     fi
 }
 
-echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.3. Copyright \(C\) 2026 Nicholas Lim.${reset}
+echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.4. Copyright \(C\) 2026 Nicholas Lim.${reset}
 
 case "$command" in
     install)
@@ -200,6 +200,8 @@ ${cyan}program${reset}     Upload a Macro Microcontroller BASIC program to a dev
             Usage: macro-microcontroller-kit.sh program -p <port> -c <file>
 ${cyan}serial${reset}      Start a serial terminal for communicating with a device.
             Usage: macro-microcontroller-kit.sh serial -p <port>
+${cyan}uninstall${reset}   Uninstall Macro Microcontroller Kit.
+${cyan}update${reset}      Update Macro Microcontroller Kit installation.
 ${cyan}validate${reset}    Validate a Macro Microcontroller BASIC program.
             Usage: macro-microcontroller-kit.sh validate -c <file>
 ${cyan}version${reset}     Show version and copyright information.
@@ -284,6 +286,36 @@ EOF
         else
             echo ${red}Missing argument. Run "help" for a list of valid ones.${reset}
             exit 1
+        fi
+        ;;
+    update)
+        echo Updating Macro Microcontroller Kit...
+        echo Note: You may be prompted to authenticate as the following actions require root.
+        {
+            echo Downloading macro-microcontroller-kit.sh...
+            sudo curl -L "https://raw.githubusercontent.com/Nicholas1023/macro-microcontroller-kit/main/macro-microcontroller-kit.sh" -o /usr/bin/macro-microcontroller-kit.sh
+            echo Adding execute permission to macro-microcontroller-kit.sh...
+            sudo chmod +x /usr/bin/macro-microcontroller-kit.sh
+        } || {
+            echo -e "${red}Update unsuccessful. Please try again, or create an issue at\nhttps://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}"
+            exit 3
+        }
+        echo ${green}Macro Microcontroller Kit updated successfully.${reset}
+        ;;
+    uninstall)
+        read -p "This will uninstall Macro Microcontroller Kit. Would you like to continue? (Y/n): " uninstall </dev/tty
+        if [[ "${uninstall,,}" == "y" ]]; then
+            {
+                echo Note: You may be prompted to authenticate as the following actions require root.
+                echo Removing macro-microcontroller-kit.sh...
+                sudo rm /usr/bin/macro-microcontroller-kit.sh
+            } || {
+                echo -e "${red}Uninstallation unsuccessful. Please try again, or create an issue at\nhttps://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}"
+                exit 3
+            }
+            echo ${green}Uninstallation successful. Thank you trying Macro Microcontroller Kit!${reset}
+        elif [[ "${uninstall,,}" == "n" ]]; then
+            echo Exiting uninstallation process...
         fi
         ;;
     validate)

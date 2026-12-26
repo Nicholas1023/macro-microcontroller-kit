@@ -11,7 +11,7 @@ Usage: <code>macro-microcontroller-kit.sh [commands] [arguments]</code>
 ## Installation
 To install the stable release, run the following command in your terminal to start the installer:
 ```sh
-curl -fsSL https://github.com/Nicholas1023/macro-microcontroller-kit/releases/download/v0.0.3/macro-microcontroller-kit-v0.0.3-installer.sh | bash
+curl -fsSL https://github.com/Nicholas1023/macro-microcontroller-kit/releases/download/v0.0.4/macro-microcontroller-kit-v0.0.4-installer.sh | bash
 ```
 
 ## Commands
@@ -21,6 +21,8 @@ curl -fsSL https://github.com/Nicholas1023/macro-microcontroller-kit/releases/do
 - <code>install</code>: Download and install the firmware onto a device.<br>Usage: <code>macro-microcontroller-kit.sh install -p &lt;port&gt; -f &lt;firmware&gt;</code>
 - <code>program</code>: Upload a Macro Microcontroller BASIC program to a device.<br>Usage: <code>macro-microcontroller-kit.sh program -p &lt;port&gt; -c &lt;file&gt;</code>
 - <code>serial</code>: Start a serial terminal for communicating with a device.<br>Usage: <code>macro-microcontroller-kit.sh serial -p &lt;port&gt;</code>
+- <code>uninstall</code>: Uninstall Macro Microcontroller Kit.
+- <code>update</code>: Update Macro Microcontroller Kit installation.
 - <code>validate</code>: Validate a Macro Microcontroller BASIC program.<br>Usage: <code>macro-microcontroller-kit.sh validate -c &lt;file&gt;</code>
 - <code>version</code>: Show version and copyright information.
 
@@ -32,7 +34,10 @@ curl -fsSL https://github.com/Nicholas1023/macro-microcontroller-kit/releases/do
 
 ## Requirements
 This script is intended for Macro Microcontroller 2 boards and requires bash to run. However, other microcontroller boards may also be compatible, depending on the command used:
-- <code>help</code>, <code>docs</code>, <code>create</code>, <code>validate</code>: Microcontroller board not required.
+- <code>create</code>, <code>docs</code>, <code>help</code>, <code>uninstall</code>, <code>update</code> and <code>validate</code>: Microcontroller board not required.
 - <code>install</code>: Works on most RP2040-based boards.
 - <code>serial</code>: Works on boards with serial communication at 115200 baud.
 - <code>program</code>: Works on boards with Macro Microcontroller BASIC/DOS installed.
+
+The following commands require an internet connection:
+<code>create -m example</code>, <code>docs</code>, <code>install</code> and <code>update</code>

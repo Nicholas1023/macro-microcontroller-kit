@@ -17,12 +17,13 @@ set -euo pipefail
 
 bold=$(printf "\033[1m")
 blue=$(printf "\033[34m")
+cyan=$(printf "\033[36m")
 green=$(printf "\033[32m")
 red=$(printf "\033[31m")
 yellow=$(printf "\033[33m")
 reset=$(printf "\033[0m")
 
-echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.3 Installer. Copyright \(C\) 2026 Nicholas Lim.${reset}
+echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.4 Installer. Copyright \(C\) 2026 Nicholas Lim.${reset}
 echo This script will automate the installation for Macro Microcontroller Kit.
 echo Note: You may be prompted to authenticate as the following actions require root.
 
@@ -63,7 +64,7 @@ EOF
                             {
                                 sudo rm $installed
                             } || {
-                                echo ${red}Uninstallation unsuccessful. Please try again, or create an issue at https://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}
+                                echo -e "${red}Uninstallation unsuccessful. Please try again, or create an issue at\nhttps://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}"
                                 break
                             }
                             echo ${green}Old installation of Macro Microcontroller Kit uninstalled successfully.${reset}
@@ -80,15 +81,16 @@ EOF
                     echo Adding execute permission to macro-microcontroller-kit.sh...
                     sudo chmod +x /usr/bin/macro-microcontroller-kit.sh
                 } || {
-                    echo ${red}Installation unsuccessful. Please try again, or create an issue at https://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}
+                    echo -e "${red}Installation unsuccessful. Please try again, or create an issue at\nhttps://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}"
                     exit 1
                 }
                 echo ${green}Macro Microcontroller Kit installed successfully.${reset}
                 if [[ ":$PATH" != *"/usr/bin"* ]]; then
                     echo ${yellow}The directory /usr/bin is not added to PATH.${reset}
                 fi
-                echo You may run Macro Microcontroller Kit with macro-microcontroller-kit.sh.
-                echo To delete Macro Microcontroller Kit, you may remove the macro-microcontroller-kit.sh file.
+                echo You may run Macro Microcontroller Kit with ${cyan}macro-microcontroller-kit.sh${reset}.
+                echo To update: ${cyan}macro-microcontroller-kit.sh update${reset}
+                echo To uninstall: ${cyan}macro-microcontroller-kit.sh uninstall${reset}
                 echo Thank you for installing!
                 exit 0
             elif [[ "${license,,}" == "n" ]]; then
