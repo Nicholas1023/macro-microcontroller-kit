@@ -23,7 +23,7 @@ red=$(printf "\033[31m")
 yellow=$(printf "\033[33m")
 reset=$(printf "\033[0m")
 
-echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.4 Installer. Copyright \(C\) 2026 Nicholas Lim.${reset}
+echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.5 Installer. Copyright \(C\) 2026 Nicholas Lim.${reset}
 echo This script will automate the installation for Macro Microcontroller Kit.
 echo Note: You may be prompted to authenticate as the following actions require root.
 

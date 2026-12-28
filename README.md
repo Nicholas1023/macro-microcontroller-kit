@@ -11,10 +11,11 @@ Usage: <code>macro-microcontroller-kit.sh [commands] [arguments]</code>
 ## Installation
 To install the stable release, run the following command in your terminal to start the installer:
 ```sh
-curl -fsSL https://github.com/Nicholas1023/macro-microcontroller-kit/releases/download/v0.0.4/macro-microcontroller-kit-v0.0.4-installer.sh | bash
+curl -fsSL https://github.com/Nicholas1023/macro-microcontroller-kit/releases/download/v0.0.5/macro-microcontroller-kit-v0.0.5-installer.sh | bash
 ```
 
 ## Commands
+- <code>basic</code>: Start an interactive Macro Microcontroller BASIC shell.
 - <code>create</code>: Create a new or overwrite an existing Macro Microcontroller BASIC file.<br>Usage: <code>macro-microcontroller-kit.sh create -c &lt;file&gt; -m [mode]</code>
 - <code>docs</code>: Open the Macro Microcontroller 2 Documentation in your browser.
 - <code>help</code>: Show available commands and arguments.
@@ -34,7 +35,7 @@ curl -fsSL https://github.com/Nicholas1023/macro-microcontroller-kit/releases/do
 
 ## Requirements
 This script is intended for Macro Microcontroller 2 boards and requires bash to run. However, other microcontroller boards may also be compatible, depending on the command used:
-- <code>create</code>, <code>docs</code>, <code>help</code>, <code>uninstall</code>, <code>update</code> and <code>validate</code>: Microcontroller board not required.
+- <code>basic</code>, <code>create</code>, <code>docs</code>, <code>help</code>, <code>uninstall</code>, <code>update</code> and <code>validate</code>: Microcontroller board not required.
 - <code>install</code>: Works on most RP2040-based boards.
 - <code>serial</code>: Works on boards with serial communication at 115200 baud.
 - <code>program</code>: Works on boards with Macro Microcontroller BASIC/DOS installed.

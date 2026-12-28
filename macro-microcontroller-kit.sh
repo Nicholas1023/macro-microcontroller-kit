@@ -15,6 +15,7 @@
 
 set -o pipefail
 command="${1,,}"
+variablelist=("LED1" "LED2" "LED3" "IO1" "IO2" "IO3" "BELL" "MOTOR")
 shift
 
 bold=$(printf "\033[1m")
@@ -98,7 +99,6 @@ validate() {
         sourceflag=0
         statementlist=("PRINT" "LET" "INPUT" "GPIO" "LSVAR" "END" "EXIT" "KEY" "REM" "")
         operationlist="="
-        variablelist=("LED1" "LED2" "LED3" "IO1" "IO2" "IO3" "BELL" "MOTOR")
         echo Checking for invalid Macro Microcontroller BASIC statements and variables...
         while read -r line || [[ -n "$line" ]]; do
             statementflag=1
@@ -141,6 +141,89 @@ validate() {
     fi
 }
 
+basic() {
+    echo -e "${blue}Macro Microcontroller BASIC Version 0.0.3 Interactive Shell.${reset}\nTo exit, press Ctrl+C or type 'EXIT'.\n${green}Ready.${reset}"
+    lineno=0
+    varname=""
+    varvalue=""
+    while true; do
+        ((lineno+=10))
+        read -p "${cyan}${lineno} ${reset}" input </dev/tty
+        statement=${input%% *}
+        rawarg=${input#* }
+        arg=${rawarg#\"}
+        arg=${arg%\"}
+        case "${statement,,}" in
+            print)
+                if [[ "${rawarg,,}" == "bell" ]]; then
+                    echo BELL set to 1
+                    sleep 0.1
+                elif [[ "${rawarg,,}" == "rnd" ]]; then
+                    echo $(awk "BEGIN {srand(); printf \"%.6f\", rand()}")
+                elif [[ "$rawarg" == "$varname" ]]; then
+                    echo "$varvalue"
+                elif [[ "$rawarg" == "\""*"\"" ]]; then
+                    echo $arg
+                fi
+                ;;
+            gpio)
+                variableflag=0
+                for variable in "${variablelist[@]}"; do
+                    if [[ "${rawarg,,}" == "${variable,,}" ]]; then
+                        variableflag=1
+                    fi
+                done
+                if [[ "$variableflag" == 1 ]]; then
+                    echo ${rawarg^^} set to 1
+                    sleep 1
+                else
+                    echo ${red}Error: Invalid GPIO pin number. Valid pins: IO1, IO2, IO3, LED1, LED2, LED3, BELL, MOTOR${reset}
+                fi
+                ;;
+            input)
+                varname="$rawarg"
+                read -p "${cyan}$rawarg? ${reset}" varvalue </dev/tty
+                ;;
+            lsvar)
+                if [[ "$varname" != "" ]]; then
+                    echo Variable ${varname} with value ${varvalue}
+                fi
+                ;;
+            key)
+                echo KEY statement is not available in this shell.
+                ;;
+            let)
+                varname=${rawarg%% *}
+                opvalue=${arg#* }
+                varvalue=${opvalue#=}
+                varvalue="${varvalue#"${varvalue%%[![:space:]]*}"}"
+                if [[ "${varvalue,,}" == "rnd" ]]; then
+                    varvalue=$(awk "BEGIN {srand(); printf \"%.6f\", rand()}")
+                else
+                    varvalue=${varvalue#\"}
+                    varvalue=${varvalue%\"}
+                fi
+                ;;
+            rem)
+                :
+                ;;
+            end)
+                lineno=0
+                varname=""
+                varvalue=""
+                echo ${green}Ready.${reset}
+                ;;
+            exit)
+                break
+                ;;
+            *)
+                echo ${red}Error: Invalid statement.${reset}
+                ;;
+        esac
+    done
+    exit 0
+}
+
 create() {
     if [[ "${2,,}" == "example" ]]; then
         echo Downloading example program...
@@ -153,7 +236,7 @@ create() {
     fi
 }
 
-echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.4. Copyright \(C\) 2026 Nicholas Lim.${reset}
+echo ${bold}${blue}Macro Microcontroller Kit Version 0.0.5. Copyright \(C\) 2026 Nicholas Lim.${reset}
 
 case "$command" in
     install)
@@ -190,6 +273,7 @@ A CLI script for programming and managing Macro Microcontroller 2 boards.
 ${bold}${green}Usage:${reset} macro-microcontroller-kit.sh [commands] [arguments]
 
 ${bold}${green}Commands:${reset}
+${cyan}basic${reset}       Start an interactive Macro Microcontroller BASIC shell.
 ${cyan}create${reset}      Create a new or overwrite an existing Macro Microcontroller BASIC file.
             Usage: macro-microcontroller-kit.sh create -c <file> -m [mode]
 ${cyan}docs${reset}        Open the Macro Microcontroller 2 Documentation in your browser.
@@ -318,6 +402,10 @@ EOF
             echo Exiting uninstallation process...
         fi
         ;;
+    basic)
+        basic
+        exit 0
+        ;;
     validate)
         while getopts "c:" file; do
             case "$file" in
@@ -341,6 +429,7 @@ EOF
     docs)
         echo Launching Macro Microcontroller 2 Documentation in your browser...
         python -m webbrowser https://nicholas1023.github.io/macro-microcontroller-2
+        exit 0
         ;;
     version)
         exit 0
