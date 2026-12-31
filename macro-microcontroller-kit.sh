@@ -401,6 +401,7 @@ EOF
                 echo ${green}Uninstallation successful. Thank you trying Macro Microcontroller Kit!${reset}
             elif [[ "${uninstall,,}" == "n" ]]; then
                 echo Exiting uninstaller... Your installation was not modified.
+                break
             fi
         done
         ;;
