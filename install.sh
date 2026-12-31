@@ -94,12 +94,12 @@ EOF
                 echo Thank you for installing!
                 exit 0
             elif [[ "${license,,}" == "n" ]]; then
-                echo Exiting installation process...
+                echo Exiting Macro Microcontroller Kit Installer...
                 exit 0
             fi
         done
     elif [[ "${install,,}" == "n" ]]; then
-        echo Exiting installation process...
+        echo Exiting Macro Microcontroller Kit Installer...
         exit 0
     fi
 done

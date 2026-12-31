@@ -387,20 +387,22 @@ EOF
         echo ${green}Macro Microcontroller Kit updated successfully.${reset}
         ;;
     uninstall)
-        read -p "This will uninstall Macro Microcontroller Kit. Would you like to continue? (Y/n): " uninstall </dev/tty
-        if [[ "${uninstall,,}" == "y" ]]; then
-            {
-                echo Note: You may be prompted to authenticate as the following actions require root.
-                echo Removing macro-microcontroller-kit.sh...
-                sudo rm /usr/bin/macro-microcontroller-kit.sh
-            } || {
-                echo -e "${red}Uninstallation unsuccessful. Please try again, or create an issue at\nhttps://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}"
-                exit 3
-            }
-            echo ${green}Uninstallation successful. Thank you trying Macro Microcontroller Kit!${reset}
-        elif [[ "${uninstall,,}" == "n" ]]; then
-            echo Exiting uninstallation process...
-        fi
+        while true; do
+            read -p "This will uninstall Macro Microcontroller Kit. Would you like to continue? (Y/n): " uninstall </dev/tty
+            if [[ "${uninstall,,}" == "y" ]]; then
+                {
+                    echo Note: You may be prompted to authenticate as the following actions require root.
+                    echo Removing macro-microcontroller-kit.sh...
+                    sudo rm /usr/bin/macro-microcontroller-kit.sh
+                } || {
+                    echo -e "${red}Uninstallation unsuccessful. Please try again, or create an issue at\nhttps://github.com/Nicholas1023/macro-microcontroller-kit/issues.${reset}"
+                    exit 3
+                }
+                echo ${green}Uninstallation successful. Thank you trying Macro Microcontroller Kit!${reset}
+            elif [[ "${uninstall,,}" == "n" ]]; then
+                echo Exiting uninstaller... Your installation was not modified.
+            fi
+        done
         ;;
     basic)
         basic
